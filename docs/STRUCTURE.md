@@ -35,7 +35,7 @@ meta.*         — title и description
 - Кнопки EN/RU в `.lang-switch`
 - `data-i18n="ключ"` — текстовый контент
 - `data-i18n-html="ключ"` — контент с HTML-разметкой
-- `data-lang-only="ru"` — показать только на русском (SBP QR)
+- `data-lang-only="ru"` — показать только на русском (SBP QR, Сбер)
 
 ### Навигация
 
@@ -61,7 +61,7 @@ navConfig = {
 2. **Apps** — SolSIP + SolAgent (карточки)
 3. **About** — 3 преимущества
 4. **Stats** — загруз APK + промо
-5. **Donate** — SBP (только RU) + DonationAlerts
+5. **Donate** — SBP (только RU) + Сбер (только RU) + DonationAlerts
 
 ## Секции advertisers.html
 
