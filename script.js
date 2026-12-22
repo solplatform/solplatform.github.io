@@ -174,7 +174,8 @@ const navConfig = {
     { key: 'nav.about', href: '#about' },
     { key: 'nav.stats', href: '#stats' },
     { key: 'nav.donate', href: '#donate' },
-    { key: 'nav.advertisers', href: 'advertisers.html' },
+    // Advertisers page is hidden for now — re-enable by adding this entry back:
+    // { key: 'nav.advertisers', href: 'advertisers.html' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   advertisers: [
