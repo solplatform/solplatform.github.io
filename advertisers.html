@@ -149,7 +149,7 @@
     <!-- Stats -->
     <section id="stats-section" class="stats">
       <div class="container">
-        <h2 class="section-title" data-i18n="stats.title-advertisers">Статистика загрузок</h2>
+        <h2 class="section-title" data-i18n="stats.title-advertisers">Статистика рекламы</h2>
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-value" id="ad-impressions">—</div>
@@ -159,26 +159,15 @@
             <div class="stat-value" id="ad-clicks">—</div>
             <div class="stat-label" data-i18n="stats.clicks">Кликов по рекламе</div>
           </div>
-          <div class="stat-card">
-            <div class="stat-value" id="ad-countries">—</div>
-            <div class="stat-label" data-i18n="stats.countries">Стран</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-value" id="ad-regions">—</div>
-            <div class="stat-label" data-i18n="stats.regions">Регионов</div>
-          </div>
         </div>
 
         <div class="hash-info" style="margin-top: 24px;">
           <h4 data-i18n="stats.how-it-works">Как работает счётчик:</h4>
-          <p data-i18n="stats.how-it-works.desc">
-            Приложение отправляет анонимные метрики на бесплатный счётчик (Counter.dev).<br>
-            Данные включают: страну, регион, город, тему (light/dark), ориентацию экрана.<br>
+          <p data-i18n-html="stats.how-it-works.desc">
+            Приложение при каждом запуске загружает рекламный баннер и отправляет анонимную метрику показа.<br>
+            Клики по баннерам учитываются отдельно.<br>
             Никаких персональных данных не собирается.
           </p>
-          <a href="https://counter.dev/stats/7Y5B" target="_blank" rel="noopener" class="btn btn-outline" data-i18n="stats.counter.dev">
-            Открыть Counter.dev
-          </a>
         </div>
       </div>
     </section>

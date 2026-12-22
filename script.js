@@ -74,34 +74,12 @@ const translations = {
     'architecture.dialog.desc': 'Shows an ad banner when clicking the emoji button. Contains an image, description, and link. The user can follow the link or hide the ad for 24 hours.',
     'architecture.viewmodel.desc': 'Manages ad settings state. LiveData for emoji text, size, position, mirror. Saves settings to SharedPreferences.',
     'stats.title': 'Stats',
-    'stats.title-advertisers': 'Download Statistics',
-    'stats.downloads': 'APK downloads',
+    'stats.title-advertisers': 'Ad stats',
     'stats.promo': 'Ad impressions',
-    'stats.unique_ips': 'Unique IPs',
-    'stats.countries_count': 'Countries',
-    'stats.clicks': 'Clicks',
     'stats.impressions': 'Ad impressions',
     'stats.clicks': 'Ad clicks',
-    'stats.countries': 'Countries',
-    'stats.regions': 'Regions',
     'stats.how-it-works': 'How the counter works:',
-    'stats.how-it-works.desc': 'The app sends anonymous metrics to a free counter (Counter.dev).<br>Data includes: country, region, city, theme (light/dark), screen orientation.<br>No personal data is collected.',
-    'stats.counter.dev': 'Open Counter.dev',
-    'stats.loading': 'Loading...',
-    'stats.error': 'Error loading data',
-    'stats.refresh': 'Refresh',
-    'stats.daily.title': 'Daily impressions (last 7 days)',
-    'stats.geo.title': 'By country',
-    'stats.regions.title': 'By region',
-    'stats.cities.title': 'By city',
-    'stats.regions': 'Regions',
-    'stats.cities': 'Cities',
-    'stats.table.country': 'Country',
-    'stats.table.region': 'Region',
-    'stats.table.city': 'City',
-    'stats.table.count': 'Impressions',
-    'stats.table.share': 'Share',
-    'stats.no_data': 'No data yet',
+    'stats.how-it-works.desc': 'On every app launch the ad banner is loaded and an anonymous impression metric is sent.<br>Banner clicks are counted separately.<br>No personal data is collected.',
     'footer.opensource': 'Open Source'
   },
   ru: {
@@ -179,32 +157,12 @@ const translations = {
     'architecture.dialog.desc': 'Показывает рекламный баннер при нажатии на кнопку эмодзи. Содержит изображение, описание и ссылку. Пользователь может перейти по ссылке или скрыть рекламу на 24 часа.',
     'architecture.viewmodel.desc': 'Управляет состоянием настроек рекламы. LiveData для emoji-текста, размера, позиции, зеркала. Сохраняет настройки в SharedPreferences.',
     'stats.title': 'Статистика',
-    'stats.title-advertisers': 'Статистика загрузок',
-    'stats.downloads': 'Загрузок APK',
+    'stats.title-advertisers': 'Статистика рекламы',
     'stats.promo': 'Показов рекламы',
-    'stats.unique_ips': 'Уникальных IP',
-    'stats.countries_count': 'Стран',
-    'stats.clicks': 'Кликов',
     'stats.impressions': 'Показов рекламы',
     'stats.clicks': 'Кликов по рекламе',
-    'stats.countries': 'Стран',
-    'stats.regions': 'Регионов',
     'stats.how-it-works': 'Как работает счётчик:',
-    'stats.how-it-works.desc': 'Приложение отправляет анонимные метрики на бесплатный счётчик (Counter.dev).<br>Данные включают: страну, регион, город, тему (light/dark), ориентацию экрана.<br>Никаких персональных данных не собирается.',
-    'stats.counter.dev': 'Открыть Counter.dev',
-    'stats.loading': 'Загрузка...',
-    'stats.error': 'Ошибка загрузки данных',
-    'stats.refresh': 'Обновить',
-    'stats.daily.title': 'Показы по дням (последние 7 дней)',
-    'stats.geo.title': 'По странам',
-    'stats.regions.title': 'По регионам',
-    'stats.cities.title': 'По городам',
-    'stats.table.region': 'Регион',
-    'stats.table.city': 'Город',
-    'stats.table.country': 'Страна',
-    'stats.table.count': 'Показов',
-    'stats.table.share': 'Доля',
-    'stats.no_data': 'Данных пока нет',
+    'stats.how-it-works.desc': 'Приложение при каждом запуске загружает рекламный баннер и отправляет анонимную метрику показа.<br>Клики по баннерам учитываются отдельно.<br>Никаких персональных данных не собирается.',
     'footer.opensource': 'Open Source'
   }
 };
@@ -357,153 +315,37 @@ function formatNumber(n) {
   return n.toLocaleString('en-US');
 }
 
-function renderBarChart(rows) {
-  const chart = document.getElementById('stats-chart');
-  if (!chart) return;
-
-  if (!rows || rows.length === 0) {
-    chart.innerHTML = '<div class="stats-chart-placeholder" data-i18n="stats.no_data">No data yet</div>';
-    return;
-  }
-
-  const maxVal = Math.max(...rows.map(r => r.total_impressions || 0), 1);
-
-  // Build bars
-  let html = '<div class="stats-bars">';
-  rows.forEach(row => {
-    const height = Math.max((row.total_impressions / maxVal) * 100, 2);
-    html += `<div class="stats-bar-item" title="${row.date}: ${formatNumber(row.total_impressions)}">
-      <div class="stats-bar" style="height:${height}%"></div>
-      <div class="stats-bar-label">${row.date.slice(5)}</div>
-    </div>`;
-  });
-  html += '</div>';
-  chart.innerHTML = html;
-}
-
-function renderGeoTable(countries, totalImpressions) {
-  const tbody = document.getElementById('stats-table-body');
-  if (!tbody) return;
-
-  if (!countries || countries.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="stats-table-empty" data-i18n="stats.no_data">No data yet</td></tr>';
-    return;
-  }
-
-  let html = '';
-  countries.forEach(c => {
-    const count = c.count || 0;
-    const share = totalImpressions > 0 ? ((count / totalImpressions) * 100).toFixed(1) : '0.0';
-    html += `<tr>
-      <td>${c.name || c.code}</td>
-      <td>${formatNumber(count)}</td>
-      <td>${share}%</td>
-    </tr>`;
-  });
-  tbody.innerHTML = html;
-}
-
-function renderRegionsTable(regions, totalImpressions) {
-  const tbody = document.getElementById('stats-regions-body');
-  if (!tbody) return;
-
-  if (!regions || regions.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="stats-table-empty" data-i18n="stats.no_data">No data yet</td></tr>';
-    return;
-  }
-
-  let html = '';
-  regions.forEach(r => {
-    const count = r.count || 0;
-    const share = totalImpressions > 0 ? ((count / totalImpressions) * 100).toFixed(1) : '0.0';
-    html += `<tr>
-      <td>${r.name || r.code}</td>
-      <td>${formatNumber(count)}</td>
-      <td>${share}%</td>
-    </tr>`;
-  });
-  tbody.innerHTML = html;
-}
-
-function renderCitiesTable(cities, totalImpressions) {
-  const tbody = document.getElementById('stats-cities-body');
-  if (!tbody) return;
-
-  if (!cities || cities.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="stats-table-empty" data-i18n="stats.no_data">No data yet</td></tr>';
-    return;
-  }
-
-  let html = '';
-  cities.forEach(c => {
-    const count = c.count || 0;
-    const share = totalImpressions > 0 ? ((count / totalImpressions) * 100).toFixed(1) : '0.0';
-    html += `<tr>
-      <td>${c.name || c.id}</td>
-      <td>${formatNumber(count)}</td>
-      <td>${share}%</td>
-    </tr>`;
-  });
-  tbody.innerHTML = html;
-}
-
 async function loadPromoStats() {
-  const chart = document.getElementById('stats-chart');
-  const downloadCount = document.getElementById('download-count');
   const promoCount = document.getElementById('promo-count');
-  const uniqueIpCount = document.getElementById('unique-ip-count');
-  const countryCount = document.getElementById('country-count');
   const clickCount = document.getElementById('click-count');
+  // advertisers.html uses its own card ids
+  const adImpressions = document.getElementById('ad-impressions');
+  const adClicks = document.getElementById('ad-clicks');
 
-  // Show loading
-  if (chart) chart.innerHTML = '<div class="stats-chart-placeholder" data-i18n="stats.loading">Loading...</div>';
-  if (downloadCount) downloadCount.textContent = '—';
-  if (promoCount) promoCount.textContent = '—';
-  if (uniqueIpCount) uniqueIpCount.textContent = '—';
-  if (countryCount) countryCount.textContent = '—';
-  if (clickCount) clickCount.textContent = '—';
+  [promoCount, clickCount, adImpressions, adClicks]
+    .forEach(el => { if (el) el.textContent = '—'; });
 
   try {
-    // Load daily stats
+    // Impressions: one promo request per app launch (banner lives for the whole session)
     const dailyResp = await fetch(`${STATS_API}/daily?days=7`);
     if (!dailyResp.ok) throw new Error('daily stats failed');
     const dailyData = await dailyResp.json();
+    const totalImpressions = dailyData.total || 0;
+    if (promoCount) promoCount.textContent = formatNumber(totalImpressions);
+    if (adImpressions) adImpressions.textContent = formatNumber(totalImpressions);
 
-    if (downloadCount) downloadCount.textContent = formatNumber(dailyData.total || 0);
-    if (promoCount) promoCount.textContent = formatNumber(dailyData.total || 0);
-    if (uniqueIpCount) uniqueIpCount.textContent = formatNumber(dailyData.unique_ips || 0);
-
-    renderBarChart(dailyData.rows);
-
-    // Load geo stats
-    const geoResp = await fetch(`${STATS_API}/geo?days=7`);
-    if (!geoResp.ok) throw new Error('geo stats failed');
-    const geoData = await geoResp.json();
-
-    if (countryCount) countryCount.textContent = formatNumber((geoData.countries || []).length);
-    renderGeoTable(geoData.countries, dailyData.total || 0);
-    renderRegionsTable(geoData.regions, dailyData.total || 0);
-    renderCitiesTable(geoData.cities, dailyData.total || 0);
-
-    // Load click stats
+    // Clicks
     const clickResp = await fetch(`${STATS_API}/clicks?days=7`);
     if (!clickResp.ok) throw new Error('clicks stats failed');
     const clickData = await clickResp.json();
     if (clickCount) clickCount.textContent = formatNumber(clickData.total_clicks || 0);
-
+    if (adClicks) adClicks.textContent = formatNumber(clickData.total_clicks || 0);
   } catch (err) {
     console.error('loadPromoStats:', err);
-    if (chart) chart.innerHTML = '<div class="stats-chart-placeholder" data-i18n="stats.error">Error loading data</div>';
   }
 }
 
 // Initialize promo stats on DOMContentLoaded
 document.addEventListener('DOMContentLoaded', () => {
   loadPromoStats();
-
-  // Refresh button
-  const refreshBtn = document.getElementById('stats-refresh');
-  if (refreshBtn) {
-    refreshBtn.addEventListener('click', loadPromoStats);
-  }
 });

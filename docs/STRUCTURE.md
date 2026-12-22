@@ -60,7 +60,7 @@ navConfig = {
 1. **Hero** — заголовок + кнопки
 2. **Apps** — SolSIP + SolAgent (карточки)
 3. **About** — 3 преимущества
-4. **Stats** — загруз APK + промо
+4. **Stats** — показы рекламы (`/v1/admin/promo-stats/daily`) и клики по рекламе (`/v1/admin/promo-stats/clicks`) с `dns.xdexboard.com`
 5. **Donate** — SBP (только RU) + Сбер (только RU) + DonationAlerts
 
 ## Секции advertisers.html
