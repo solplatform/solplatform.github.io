@@ -172,7 +172,8 @@ const navConfig = {
   home: [
     { key: 'nav.apps', href: '#apps' },
     { key: 'nav.about', href: '#about' },
-    { key: 'nav.stats', href: '#stats' },
+    // Stats page is hidden for now — re-enable by adding this entry back:
+    // { key: 'nav.stats', href: 'stats.html' },
     { key: 'nav.donate', href: '#donate' },
     // Advertisers page is hidden for now — re-enable by adding this entry back:
     // { key: 'nav.advertisers', href: 'advertisers.html' },
