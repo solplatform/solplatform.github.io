@@ -13,17 +13,17 @@
       "themes": {
         "light": {
           "portrait_img": "https://solplatform.github.io/assets/promo/self/light-portrait.jpg",
-          "portrait_sha256": "1b3069c87c5a362ba7ff76f02258bdcfbe4c413199dfeedac0ee70241fca8424",
+          "portrait_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
           "landscape_img": "https://solplatform.github.io/assets/promo/self/light-landscape.jpg",
-          "landscape_sha256": "55158150e2529c41fbf482c99e5b1ef631b0279eb4778b55c7ec54169db270a8",
+          "landscape_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
           "alpha": 0.65,
           "color": "#808080"
         },
         "dark": {
           "portrait_img": "https://solplatform.github.io/assets/promo/self/dark-portrait.jpg",
-          "portrait_sha256": "bd458ed5944daba9657b5c03a0a92fd1c5a2baf51fc0645eccd6daa6206956fe",
+          "portrait_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
           "landscape_img": "https://solplatform.github.io/assets/promo/self/dark-landscape.jpg",
-          "landscape_sha256": "291f3464151d28382e3ce5c98a7f04f89cb233431da1f5b693dbe46448298a98",
+          "landscape_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
           "alpha": 0.75,
           "color": "#3C302E"
         }
