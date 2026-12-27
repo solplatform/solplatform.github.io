@@ -58,7 +58,7 @@ navConfig = {
 ## Секции index.html
 
 1. **Hero** — заголовок + кнопки
-2. **Apps** — SolSIP + SolAgent (карточки)
+2. **Apps** — SolSIP + SolAgent (карточки); у SolAgent две кнопки загрузки: APK (`solagent-release.apk`) и Windows (ZIP, `solagent-windows-x64.zip`) — обе через `releases/latest/download/...`
 3. **About** — 3 преимущества
 4. **Stats** — показы рекламы (`/v1/admin/promo-stats/daily`) и клики по рекламе (`/v1/admin/promo-stats/clicks`) с `dns.xdexboard.com`
 5. **Donate** — SBP (только RU) + Сбер (только RU) + DonationAlerts
