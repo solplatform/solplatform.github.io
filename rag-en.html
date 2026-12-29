@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>An LLM agent for sysadmins: documentation, environment facts, and varying degrees of model freedom — SolPlatform</title>
+  <meta name="description" content="How SolAgent works: RAG over documentation, hard-routed queries, environment facts collected over SSH, and a different degree of model freedom for the installer and for diagnostics." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<!-- Static-language article: the file itself defines the language (data-fixed-lang),
+     the EN/RU switch navigates to the sibling file (data-lang-page) -->
+<body class="about-page" data-page="rag" data-fixed-lang="en" data-lang-page="rag">
+  <div class="bg-glow"></div>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <img src="assets/icon.png" alt="SolPlatform" class="logo-icon" />
+        <span class="logo-text">SolPlatform</span>
+      </div>
+      <button type="button" class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <!-- No menu items for this page — navConfig.rag is empty, only the language switch is rendered -->
+      <nav class="nav">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-label="Русский">RU</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>An LLM agent for sysadmins: documentation, environment facts, and varying degrees of model freedom</h1>
+      </div>
+    </section>
+
+    <!-- Article -->
+    <section class="platform-content">
+      <div class="container">
+        <div class="content-card article">
+          <p>When I started building an agent for server administration, the task seemed relatively simple. A user types "install Flexisip" — the agent reads the documentation, checks what is already on the server, and runs the required commands. In practice, everything turned out to be more complicated.</p>
+
+          <p>The very first attempts showed the same mistake. The model produced a confident installation plan, but that plan regularly fell apart against reality: the package was not in the repositories, the port was already taken, Docker was not installed, and the user's permissions did not allow the command to run. The model simply could not see the specific server. It was working with averaged-out knowledge and with whatever it had managed to pull out of the documentation.</p>
+
+          <p>Plain RAG only helps halfway here. It does feed the model fresh documentation chunks instead of generic knowledge. But documentation describes the desired state of the system, not what is happening on the server right now. Until the agent receives environment facts — installed packages, occupied ports, user permissions, service states — it keeps acting blind.</p>
+
+          <p>In SolAgent we separated these sources of information explicitly:</p>
+
+          <ul class="content-list">
+            <li>facts about the current state of the server;</li>
+            <li>knowledge from the documentation (RAG);</li>
+            <li>the reasoning of the model, which has to make a decision based on the first two.</li>
+          </ul>
+
+          <p>Below I will explain how this separation shaped the architecture and why different agent modes require different degrees of freedom for the model.</p>
+
+          <blockquote>
+            <p><strong>Disclaimer.</strong> The project is experimental and alive. Code and documentation change faster than articles get published, so what follows is a snapshot at the time of publication, not a final specification. The source of truth is the documentation in the repositories (<code>docs/</code>, <code>domains/</code>, <code>README</code>). Before running any commands, check it yourself or pass it as context to your AI agent in the IDE.</p>
+          </blockquote>
+
+          <hr />
+
+          <h2>Why "just feed it the documents" is not enough</h2>
+
+          <p>When we were just starting, the approach was the most ordinary one: take the documentation, cut it into chunks, put them in a vector store and hand them to the model. On test questions it looked decent. The model started referencing the right sections and hallucinating less.</p>
+
+          <p>The problems began as soon as the agent tried not just to answer, but to actually help with installation.</p>
+
+          <p>Regular size-based chunking works poorly with step-by-step instructions: the heading of a step and the commands themselves often end up in different fragments. Semantic search ranks chunks by similarity to the question rather than by completeness, and easily loses important parts of the plan. On top of that, even a correct piece of documentation says nothing about the current state of the server.</p>
+
+          <p>At that point it became clear that RAG alone was not enough. Three things had to be solved separately:</p>
+
+          <ol>
+            <li>How to guarantee that the model receives whole steps and plans.</li>
+            <li>How to keep the search from "losing" important parts of the documentation.</li>
+            <li>How to deliver up-to-date server facts to the model alongside the documents.</li>
+          </ol>
+
+          <hr />
+
+          <h2>How we split the responsibilities</h2>
+
+          <p>It became clear fairly quickly that dragging everything into one fat agent is a bad idea. RAG, SSH, command execution, confirmation of dangerous actions and talking to the model do not coexist well in one place. So we split the system into two parts.</p>
+
+          <p><strong>The thin server</strong> is responsible only for searching the knowledge base. It knows nothing about SSH, does not call the model and does not execute commands. Its job is as simple as it gets: accept a question, find relevant documentation fragments and return them. Inside it is a plain pipeline: document chunking, embeddings, ChromaDB.</p>
+
+          <p><strong>The fat client</strong> (in Flutter) does everything else. It decides when to go to RAG, when to run a command over SSH, when to ask the user for confirmation and when to hand control over to the model. The agent modes, the installer and the environment facts layer live here too.</p>
+
+          <p>This split gave us several advantages. The server can be restarted and re-indexed independently. The knowledge base can be changed without touching the client. And the client itself can be pointed at different RAG servers, including ones the user has deployed on their own.</p>
+
+          <p>The concept of a <strong>domain</strong> grew out of the same idea. A domain is not just a folder with documents. It has its own index, its own set of files and, optionally, its own RAG server address. The client is not hardwired to our backend. If a domain specifies a different <code>backendUrl</code>, it goes there. This lets you use the agent with someone else's knowledge bases that have nothing to do with our project.</p>
+
+          <p>In practice this means one simple thing: documentation and the search engine live separately from the decision-making logic. And that turned out to matter.</p>
+
+          <hr />
+
+          <h2>Documentation contract instead of "chop it however it lands"</h2>
+
+          <p>The next problem surfaced as soon as we started filling the knowledge base. Regular size-based chunking turned out to be almost useless for installation instructions.</p>
+
+          <p>The classic <code>RecursiveCharacterTextSplitter</code> happily cuts a step in half. One chunk ends up holding the heading "Step 3. Configuring Redis" while the commands themselves move on to the next one. The model sees the name of the step but not what actually has to be done. The other direction is just as bad: commands arrive without the context of which step they belong to.</p>
+
+          <p>So we dropped the idea of "just load everything and hope" and introduced a strict documentation contract for a domain. For Flexisip it looks like this:</p>
+
+          <ul class="content-list">
+            <li><code>00-about.md</code> — what the project is and why it exists</li>
+            <li><code>00-plan.md</code> — the complete installation plan with numbered steps</li>
+            <li><code>00-research.md</code> — a checklist of what has to be collected before installation</li>
+            <li><code>00-diagnostics.md</code> — a map "symptom → what to check"</li>
+            <li><code>quickstart/</code> — separate files per step, each no longer than 600 characters and always starting with the line "Step N: …"</li>
+            <li><code>installation.md</code> — full reference and troubleshooting</li>
+          </ul>
+
+          <p>The main idea is simple: anything that has to reach the model in one piece lives in its own file and is returned in one piece. And the steps are cut so that one step always lands in one chunk.</p>
+
+          <p>The installation plan needed a separate fix. Regular semantic search ranks chunks by similarity, not by completeness. Asked about "the installation plan" it may well return Redis and Coturn while losing Flexisip itself. That is why <code>00-plan.md</code> is fetched hard, in full, while the commands for a specific step are pulled in a separate query.</p>
+
+          <p>To keep the contract from drifting apart a week later, we wrote a simple validator. It checks file sizes in <code>quickstart/</code>, step numbering and basic link integrity. If the documentation fails the check, it does not make it into the index.</p>
+
+          <p>It looks bureaucratic, but in practice it was exactly the strict contract that removed most of the chaos from the model's answers.</p>
+
+          <hr />
+
+          <h2>Hard queries instead of searching "by luck"</h2>
+
+          <p>Even after the documentation contract was introduced, plain semantic search remained too unpredictable. For free-form chat that is still tolerable. For the installer and diagnostics it is not.</p>
+
+          <p>So in the RAG engine we implemented a set of <strong>hard special queries</strong>. When a certain phrasing arrives, the engine does not look for "something similar" — it returns the required files right away.</p>
+
+          <p>Examples:</p>
+
+          <ul class="content-list">
+            <li>a request about the installation plan → always returns <code>00-plan.md</code></li>
+            <li>a request for the commands of step N → returns all files of that step from <code>quickstart/</code></li>
+            <li>a request about environment research → <code>00-research.md</code></li>
+            <li>a request about diagnostics or symptoms → <code>00-diagnostics.md</code></li>
+            <li>dedicated routes for problems with logging in as <code>admin</code></li>
+          </ul>
+
+          <p>The order in which these routes are checked is fixed. For such requests the usual similarity threshold is not applied — the required document is returned with a guarantee. If the file is missing from the domain, the special query simply does not trigger and the system falls back to regular search.</p>
+
+          <p>An important point: RAG is still nothing but search. It makes no decisions and does not call the model. It only tries not to let us down where an "almost correct" piece of documentation is worse than none.</p>
+
+          <p>This decision greatly reduced the number of cases where the model started improvising simply because the search results came back incomplete.</p>
+
+          <hr />
+
+          <h2>The installer: why it is better to give the model less freedom</h2>
+
+          <p>The most painful mistakes we made happened in the installer. The first version was fairly naive: the model received the plan, the commands and the right to "fix things" if something went wrong. In practice that quickly turned into chaos.</p>
+
+          <p>A typical picture looked like this. The user is not root and is not in the <code>docker</code> group. The installation commands ran through <code>sudo</code>, while the verification command ran without it. As a result <code>docker ps</code> returned <code>permission denied</code>. The installer decided the service was not installed and ran the installation again. That produced a container name conflict. The model started "fixing" the verification command, then the installation again, and after a few attempts the step simply failed.</p>
+
+          <p>The conclusion turned out to be simple: you must not let the model fix errors created by the installer's own architecture. What needs treatment is not the prompt, it is the logic.</p>
+
+          <p>We made several changes:</p>
+
+          <ul class="content-list">
+            <li>The verification result became three-valued: <strong>goal reached</strong> / <strong>goal not reached</strong> / <strong>verification cannot be performed</strong> (no permissions, command not found, SSH dropped). If verification cannot be performed, the installation does not continue and the model is not called.</li>
+            <li>Installation commands and verification commands now run in the same privilege context. If the installation went through <code>sudo</code>, the verification goes through <code>sudo</code> too.</li>
+            <li>The plan and the commands of a step are taken from RAG hard, not generated by the model.</li>
+            <li>Most importantly: when a command fails, we no longer ask the model to "fix" it. The installer simply re-runs the canonical set of commands for the step. That turned out to be more reliable. The model too often started "improving" commands that had already been verified — adding flags, changing paths and eventually breaking what used to work.</li>
+          </ul>
+
+          <p>In the installer, the less freedom the model has, the more stable the result. What is needed here is not a reasoning agent, but a careful executor with hard checks.</p>
+
+          <p>In chat and diagnostics we had to do the opposite.</p>
+
+          <hr />
+
+          <h2>In chat and diagnostics freedom had to come back</h2>
+
+          <p>While we were squeezing the model in the installer, in regular chat we made the opposite mistake — we squeezed it way too hard.</p>
+
+          <p>The prompts contained a lot of hard restrictions:</p>
+
+          <ul class="content-list">
+            <li>any command with a non-zero exit code was treated as an incident and stopped the run;</li>
+            <li>after consulting the knowledge base, calling other tools was not allowed;</li>
+            <li>after two errors in a row the loop was terminated forcibly;</li>
+            <li>calling the same tool with the same arguments again was banned immediately;</li>
+            <li><code>exitCode</code> and <code>stderr</code> almost never made it into the history, so the model often did not understand what exactly had gone wrong.</li>
+          </ul>
+
+          <p>In practice it looked silly. <code>cat</code> on a non-existent file, <code>systemctl status</code> on a missing unit or <code>grep</code> with no matches are normal working situations while exploring a server. But to the agent they looked like a failure, and it just stopped.</p>
+
+          <p>We removed almost all of those restrictions.</p>
+
+          <p>Now a non-zero exit code is just a fact, not a catastrophe. Repeated calls are allowed. A RAG error does not crash the whole loop but is returned to the model as a tool result. The tool response now carries the output, <code>stderr</code> and the exit code. The dialogue history is passed along properly too.</p>
+
+          <p>We also had to teach the agent not to ignore the knowledge base when symptoms appear. Phrases like "I can't log in as admin" or "login or password is incorrect" the model almost never sent to RAG on its own. It immediately started trying commands at random and hit the iteration limit. So for such requests we force a RAG call before any reasoning starts.</p>
+
+          <p>The bottom line is simple: the model has to be constrained in the installer, while in research and diagnostics it needs enough freedom, otherwise it cannot collect facts properly.</p>
+
+          <hr />
+
+          <h2>Environment facts: the third pillar</h2>
+
+          <p>Even when the documentation started arriving neatly and the model stopped stumbling over every error, one hole remained. The agent still had a poor idea of what was already on the server.</p>
+
+          <p>We could have made the model roam the system through tools every single time. But in practice that is expensive and unreliable: it spends iterations on <code>whoami</code>, <code>df -h</code> and <code>docker ps</code>, even though that data is needed almost always.</p>
+
+          <p>So we made the basic environment reconnaissance hard and predictable. A single SSH call collects the minimum required set of facts: OS, user and permissions, memory and disk, listening ports, Docker state, availability of key utilities, failed systemd units.</p>
+
+          <p>That data then lands in the prompt roughly like this:</p>
+
+          <pre><code>&lt;environment_facts collected_at="2026-12-28T04:15:32Z"
+    note="collected automatically via SSH (read-only baseline)"&gt;
+[os-release]
+NAME="Ubuntu"
+VERSION="22.04.5 LTS (Jammy Jellyfish)"
+ID=ubuntu
+KERNEL=Linux sol-agent 6.5.0-45-generic
+USER=serj
+SUDO=sudo_nopasswd=yes
+listening_ports=LISTEN  0  128  0.0.0.0:22
+DOCKER=NAME="sol-agent" IMAGE="sip-router:latest" STATUS="Up 3 days"
+&lt;/environment_facts&gt;</code></pre>
+
+          <p>If the snapshot is older than the TTL (5 minutes in our case), it is marked as <code>stale</code> and the model receives an explicit instruction to re-check those facts with tools before relying on them.</p>
+
+          <p>Before every installer step the facts are rebuilt forcibly. In regular chat they are refreshed in the background. That way we do not run SSH for every little thing, but we also do not let the model work calmly with stale data.</p>
+
+          <p>In essence this is a third source of truth next to the documentation and the model's reasoning: not "how it should be" and not "what the model thinks", but "what is on the server right now".</p>
+
+          <hr />
+
+          <h2>Tools and separation of roles</h2>
+
+          <p>In SolAgent the model does not execute commands directly. It only picks a tool and the arguments. The execution itself always happens on the application side over SSH.</p>
+
+          <p>All tools are wrappers around commands: <code>read_file</code>, <code>systemctl_status</code>, <code>get_logs</code>, <code>check_ports</code>, <code>write_file</code>, <code>run_command</code> and others. Each has a name, a description, a parameter schema and a flag saying whether the action requires user confirmation.</p>
+
+          <p>An important part of this mechanism is the response format. After a tool runs, the model receives not just text but a structure: output, <code>stderr</code>, exit code and a success flag. If you return only the bare output, the model often does not realise that the command failed and keeps reasoning as if everything went fine.</p>
+
+          <p>There is also a separate rule for unknown tools. If the model invents a non-existent name, the agent loop does not crash. Instead it gets back an error like "Unknown tool" and can try another option. That is a normal situation, not an emergency.</p>
+
+          <p>This separation makes the system's behaviour more predictable: the model is responsible for choosing the action, the application for executing it and for recording the result honestly.</p>
+
+          <hr />
+
+          <h2>What came out of it</h2>
+
+          <p>In its current shape SolAgent is not a "smart chat over documentation" but a combination of several layers:</p>
+
+          <ul class="content-list">
+            <li>a RAG server with a strict document contract and dedicated routes for the plan, the steps, diagnostics and research;</li>
+            <li>a client that decides on its own when to go to the knowledge base, when to collect server facts and when to run commands;</li>
+            <li>an installer with minimal freedom for the model and a three-valued verification of the result;</li>
+            <li>regular chat and diagnostics, where the model is given more room to explore instead;</li>
+            <li>an environment facts layer with a short lifetime and explicit marking of outdated data.</li>
+          </ul>
+
+          <p>The project is open and experimental. The code changes, and so does the documentation. But the basic framework is already visible: documentation, server state and the model's reasoning are no longer dumped into one pile.</p>
+
+          <hr />
+
+          <h2>What follows from this</h2>
+
+          <p>In short, the conclusions turned out to be quite practical.</p>
+
+          <p>RAG alone is not enough when an agent works not with text but with a live system. Documentation answers the question "how it should be", but it does not answer the question "what is there right now".</p>
+
+          <p>Different modes need different degrees of freedom. In the installer, extra initiative from the model is almost always harmful. In diagnostics and research, without that initiative the agent is useless.</p>
+
+          <p>You cannot cure architecture with a prompt. If the verification command runs with different privileges than the installation, the model will endlessly "fix" the symptom instead of the cause.</p>
+
+          <p>Environment facts have to be not only collected but refreshed. Otherwise the agent starts confidently relying on a picture of the world that is no longer true.</p>
+
+          <p>And the main thing: the clearer the separation between the sources of information — documents, server state, the model's decision — the easier it is to understand why the agent behaved one way and not another.</p>
+
+          <hr />
+
+          <h2>How is this different from agents inside an IDE?</h2>
+
+          <p>Today almost all agents inside an IDE can run commands too. Their mechanics are similar: the model picks a tool, the runtime executes it, the result goes back into the context.</p>
+
+          <p>The difference is not in the ability to run commands but in the environment and in the cost of a mistake. An IDE agent mostly works with a local project. There a mistake is usually cheap: you can roll a file back, reinstall a dependency, switch a branch.</p>
+
+          <p>An admin agent works with a live server. Here documentation and the real state of the system often diverge, and a mistake costs more: you can stop a service, wipe a config, leave the system half-broken. That is why such a task forces you to carry environment facts separately, to separate the modes hard, and not to rely only on semantic search over documents.</p>
+
+          <p>That difference is exactly what defines the architecture. Not "can the model call commands", but how well the system is protected from working blind.</p>
+
+          <hr />
+
+          <h2>Conclusion</h2>
+
+          <p>Regular RAG does one job well — it feeds the model documents instead of generic knowledge. But when the agent has to work with real infrastructure, that is not enough.</p>
+
+          <p>Three things have to be separated explicitly:</p>
+
+          <ul class="content-list">
+            <li>what is written in the documentation;</li>
+            <li>what is really on the server;</li>
+            <li>what decision the model makes on that basis.</li>
+          </ul>
+
+          <p>In SolAgent we arrived at this separation through mistakes: first the model "fixed" the installation too freely, then it was constrained too tightly in diagnostics, then it worked with stale environment facts. Gradually it became clear where it can be given initiative and where it is better left as a careful executor.</p>
+
+          <p>The project is open and experimental. Code and documentation change. But the approach itself can already be reused: a small domain, an explicit document contract, separate modes of freedom and an honest attitude towards how fresh the server data is.</p>
+
+          <p>If you are also building an agent not for chatting over files but for working with a live system — start with these boundaries. Everything else is easier to build on top once they are drawn from the start.</p>
+
+          <hr />
+
+          <p>The source code, domain examples and ready-made builds (including the APK) are publicly available:</p>
+
+          <ul class="content-list">
+            <li>Project website: <a href="https://solplatform.github.io">solplatform.github.io</a></li>
+            <li>Server repository: <a href="https://github.com/solplatform/sol-agent-server" target="_blank" rel="noopener">github.com/solplatform/sol-agent-server</a></li>
+            <li>Client repository: <a href="https://github.com/solplatform/solagent" target="_blank" rel="noopener">github.com/solplatform/solagent</a></li>
+          </ul>
+
+          <p>The documentation lives in the repositories (<code>docs/</code>, <code>domains/</code>).</p>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-left">
+        <img src="assets/icon.png" alt="SolPlatform" class="logo-icon small" />
+        <span>SolPlatform</span>
+      </div>
+      <div class="footer-right">
+        <a href="index.html" data-i18n="nav.home">Home</a>
+        <span class="separator">·</span>
+        <a href="https://github.com/solplatform" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
+        <span class="separator">·</span>
+        <span data-i18n="footer.opensource">Open Source</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

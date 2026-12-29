@@ -10,6 +10,7 @@ const translations = {
     'nav.hash-calc': 'Hash Calculator',
     'nav.strategy': 'Strategy',
     'nav.architecture': 'Architecture',
+    'nav.rag': 'Agent Architecture',
     'hero.subtitle': 'Open-source project for quick deployment of a private SIP/IM node.',
     'hero.back': '← Back to home',
     'hero.github': 'GitHub',
@@ -108,6 +109,7 @@ const translations = {
     'nav.hash-calc': 'Калькулятор хэшей',
     'nav.strategy': 'Стратегия',
     'nav.architecture': 'Архитектура',
+    'nav.rag': 'Архитектура агента',
     'hero.title': 'SolPlatform — свой SIP-сервер на Flexisip и клиент на базе Linphone',
     'hero.subtitle': 'Открытый проект для быстрого развёртывания защищённого SIP/IM-узла.',
     'hero.back': '← На главную',
@@ -208,6 +210,8 @@ const navConfig = {
     { key: 'nav.donate', href: '#donate' },
     // Advertisers page is hidden for now — re-enable by adding this entry back:
     // { key: 'nav.advertisers', href: 'advertisers.html' },
+    // RAG article page is hidden for now — re-enable by adding this entry back:
+    // { key: 'nav.rag', href: 'rag.html' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   platform: [
@@ -222,6 +226,12 @@ const navConfig = {
     { key: 'nav.strategy', href: '#strategy' },
     { key: 'nav.architecture', href: '#architecture' },
     { key: 'nav.stats', href: '#stats-section' }
+  ],
+  // RAG article pages (rag.html / rag-ru.html / rag-en.html) render no menu
+  // items at all — only the language switch (their content is a static
+  // per-language file). The entry is hidden for now:
+  rag: [
+    // { key: 'nav.rag', href: 'stats.html' },
   ]
 };
 
@@ -251,6 +261,16 @@ function renderNav(page, lang) {
   if (langSwitch) nav.appendChild(langSwitch);
 }
 
+function getPageId() {
+  // Explicit page id on <body data-page="…"> wins (hidden pages like rag.html)
+  const explicit = document.body.getAttribute('data-page');
+  if (explicit && navConfig[explicit]) return explicit;
+  // Legacy markup-based detection
+  if (document.querySelector('#hash-calc')) return 'advertisers';
+  if (document.querySelector('[data-i18n-placeholder]')) return 'platform';
+  return 'home';
+}
+
 function getSystemLanguage() {
   // System UI language (not browser UI language preference list order tricks)
   // navigator.language reflects the OS / system locale in modern browsers
@@ -265,14 +285,17 @@ function getInitialLanguage() {
   return getSystemLanguage();
 }
 
-function setLanguage(lang) {
+function setLanguage(lang, { staticContent = false } = {}) {
   if (!translations[lang]) lang = 'en';
 
   // 1. Update <html lang="..."> — important for browser translators
   document.documentElement.lang = lang;
 
-  // 2. Persist choice
-  localStorage.setItem('solplatform-lang', lang);
+  // 2. Persist choice — pages with static-language content (rag-ru.html /
+  // rag-en.html) must not overwrite the language chosen on the rest of the site
+  if (!staticContent) {
+    localStorage.setItem('solplatform-lang', lang);
+  }
 
   // 3. Apply text translations
   const t = translations[lang];
@@ -291,11 +314,13 @@ function setLanguage(lang) {
     }
   });
 
-  // 4. Meta tags
-  document.title = t['meta.title'] || document.title;
-  const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc && t['meta.description']) {
-    metaDesc.setAttribute('content', t['meta.description']);
+  // 4. Meta tags — static-language pages keep their own <title> and description
+  if (!staticContent) {
+    document.title = t['meta.title'] || document.title;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && t['meta.description']) {
+      metaDesc.setAttribute('content', t['meta.description']);
+    }
   }
 
   // 5. Show/hide language-specific blocks (e.g. SBP QR only for Russian)
@@ -310,16 +335,18 @@ function setLanguage(lang) {
   });
 
   // 7. Re-render navigation with translated links
-  const page = document.querySelector('#hash-calc') ? 'advertisers' : document.querySelector('[data-i18n-placeholder]') ? 'platform' : 'home';
-  renderNav(page, lang);
+  renderNav(getPageId(), lang);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const lang = getInitialLanguage();
-  const page = document.querySelector('#hash-calc') ? 'advertisers' : document.querySelector('[data-i18n-placeholder]') ? 'platform' : 'home';
-  
+  // Pages whose content is a static per-language file (rag-ru.html / rag-en.html)
+  // declare their language with <body data-fixed-lang="…">: the file wins over
+  // the stored preference, otherwise the chrome would contradict the article
+  const fixedLang = document.body.getAttribute('data-fixed-lang');
+  const lang = fixedLang || getInitialLanguage();
+
   // Single entry point: setLanguage handles all translations + nav rendering
-  setLanguage(lang);
+  setLanguage(lang, { staticContent: Boolean(fixedLang) });
 
   // Hamburger menu toggle
   const menuToggle = document.querySelector('.menu-toggle');
@@ -341,7 +368,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // Handle language buttons
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.addEventListener('click', () => {
-      setLanguage(btn.getAttribute('data-lang'));
+      const nextLang = btn.getAttribute('data-lang');
+      // Static-language article pages live in language-specific files
+      // (rag-ru.html / rag-en.html), so the switch navigates to the sibling file
+      const langPage = document.body.getAttribute('data-lang-page');
+      if (langPage) {
+        if (nextLang === document.documentElement.lang) return;
+        setLanguage(nextLang);
+        window.location.href = `${langPage}-${nextLang}.html`;
+        return;
+      }
+      setLanguage(nextLang);
     });
   });
 });

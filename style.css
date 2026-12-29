@@ -1189,3 +1189,89 @@ section {
     font-size: 1.2rem;
   }
 }
+
+/* Article page (rag-ru.html / rag-en.html) */
+.content-card.article ol {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 16px 24px;
+}
+
+.content-card.article ol li {
+  margin-bottom: 6px;
+}
+
+.content-card.article strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.content-card.article p code,
+.content-card.article li code {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--primary-hover);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.content-card.article blockquote {
+  background: var(--primary-glow);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin: 24px 0;
+}
+
+.content-card.article blockquote p {
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 0;
+}
+
+.content-card.article pre {
+  background: rgba(2, 6, 23, 0.6);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 18px;
+  margin: 0 0 20px;
+  overflow-x: auto;
+}
+
+.content-card.article pre code {
+  background: none;
+  color: var(--text);
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.content-card.article hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 32px 0;
+}
+
+.content-card.article a {
+  color: var(--primary-hover);
+  text-decoration: none;
+}
+
+.content-card.article a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .content-card.article blockquote {
+    padding: 16px 18px;
+  }
+
+  .content-card.article pre {
+    padding: 12px 14px;
+  }
+}
+
