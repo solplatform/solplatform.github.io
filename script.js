@@ -211,7 +211,9 @@ const navConfig = {
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   platform: [
-    { key: 'nav.home', href: 'index.html' },
+    { key: 'nav.apps', href: 'index.html' },
+    { key: 'nav.platform', href: 'about.html' },
+    { key: 'nav.donate', href: '#donate' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   advertisers: [
@@ -308,13 +310,13 @@ function setLanguage(lang) {
   });
 
   // 7. Re-render navigation with translated links
-  const page = document.querySelector('#hash-calc') ? 'advertisers' : document.querySelector('.platform-content') ? 'platform' : 'home';
+  const page = document.querySelector('#hash-calc') ? 'advertisers' : document.querySelector('[data-i18n-placeholder]') ? 'platform' : 'home';
   renderNav(page, lang);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   const lang = getInitialLanguage();
-  const page = document.querySelector('#hash-calc') ? 'advertisers' : document.querySelector('.platform-content') ? 'platform' : 'home';
+  const page = document.querySelector('#hash-calc') ? 'advertisers' : document.querySelector('[data-i18n-placeholder]') ? 'platform' : 'home';
   
   // Single entry point: setLanguage handles all translations + nav rendering
   setLanguage(lang);
