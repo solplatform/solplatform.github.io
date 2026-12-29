@@ -103,6 +103,14 @@ body {
   font-weight: 600;
   font-size: 1.15rem;
   z-index: 110;
+  /* The logo is a link to the home page on every page */
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.logo:hover {
+  color: var(--primary-hover);
 }
 
 .logo-icon {
