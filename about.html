@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="meta.title">SolPlatform — Self-hosted SIP server on Flexisip</title>
+  <meta name="description" content="SolPlatform — open-source project for quick deployment of a private SIP/IM node. Flexisip, Linphone-based SolSIP, and AI agent for server management." />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SolPlatform — Self-hosted SIP server on Flexisip" />
+  <meta property="og:description" content="Open-source project for quick deployment of a private SIP/IM node. Flexisip, Linphone-based SolSIP, and AI agent." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://solplatform.github.io/" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="header">
+    <div class="container">
+      <div class="logo">
+        <img src="assets/icon.png" alt="SolPlatform" class="logo-icon" />
+        <span class="logo-text">SolPlatform</span>
+      </div>
+      <button type="button" class="menu-toggle" aria-label="Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav">
+        <div class="lang-switch">
+          <button type="button" class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-label="Русский">RU</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1 data-i18n="hero.title">SolPlatform — свой SIP-сервер на Flexisip и клиент на базе Linphone</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Открытый проект для быстрого развёртывания защищённого SIP/IM-узла.
+        </p>
+        <div class="hero-actions">
+          <a href="index.html" class="btn btn-ghost" data-i18n="hero.back">← На главную</a>
+          <a href="https://github.com/solplatform" target="_blank" rel="noopener" data-i18n="hero.github">GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="platform-content">
+      <div class="container">
+        <div class="content-card">
+          <h2 data-i18n="content.what_title">Что такое SolPlatform?</h2>
+          <p data-i18n="content.what_desc">
+            SolPlatform — открытый проект для быстрого развёртывания защищённого SIP/IM-узла.
+          </p>
+
+          <h2 data-i18n="content.includes_title">В состав входит</h2>
+          <ul class="content-list">
+            <li data-i18n="content.item1">
+              Готовый установщик Flexisip (Docker: proxy, conference, Redis, coturn)
+            </li>
+            <li data-i18n="content.item2">
+              Android-клиент SolSIP (форк Linphone с доработками)
+            </li>
+            <li data-i18n="content.item3">
+              AI-агент, который ставит и диагностирует сервер по SSH
+            </li>
+          </ul>
+
+          <div class="content-note">
+            <p data-i18n="content.note">
+              При установке Flexisip через агента всегда создаётся учётная запись <code>admin</code> с паролем, который вы указываете в установщике.
+            </p>
+          </div>
+
+          <h2 data-i18n="content.for_title">Для кого</h2>
+          <p data-i18n="content.for_desc">
+            Проект подходит тем, кто хочет поднять собственный SIP-сервер и не зависеть от сторонних мессенджеров.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-left">
+        <img src="assets/icon.png" alt="SolPlatform" class="logo-icon small" />
+        <span>SolPlatform</span>
+      </div>
+      <div class="footer-right">
+        <a href="index.html" data-i18n="nav.home">Главная</a>
+        <span class="separator">·</span>
+        <a href="https://github.com/solplatform" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
+        <span class="separator">·</span>
+        <span data-i18n="footer.opensource">Open Source</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

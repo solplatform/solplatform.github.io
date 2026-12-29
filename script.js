@@ -2,6 +2,7 @@ const translations = {
   en: {
     'nav.apps': 'Apps',
     'nav.about': 'About',
+    'nav.platform': 'Platform',
     'nav.stats': 'Stats',
     'nav.donate': 'Support',
     'nav.home': 'Home',
@@ -9,8 +10,20 @@ const translations = {
     'nav.hash-calc': 'Hash Calculator',
     'nav.strategy': 'Strategy',
     'nav.architecture': 'Architecture',
-    'hero.title': 'Open-source apps<br>for real tasks',
-    'hero.subtitle': 'SolSIP and SolAgent — fully open source.<br>Download APKs and the Windows build directly from GitHub.',
+    'hero.subtitle': 'Open-source project for quick deployment of a private SIP/IM node.',
+    'hero.back': '← Back to home',
+    'hero.github': 'GitHub',
+    'content.what_title': 'What is SolPlatform?',
+    'content.what_desc': 'SolPlatform is an open-source project for quick deployment of a private SIP/IM node.',
+    'content.includes_title': 'It includes',
+    'content.item1': 'Ready-to-use Flexisip installer (Docker: proxy, conference, Redis, coturn)',
+    'content.item2': 'Android client SolSIP (Linphone fork with improvements)',
+    'content.item3': 'AI agent that installs and diagnoses the server over SSH',
+    'content.note': 'When installing Flexisip via the agent, an <code>admin</code> account is always created with the password you set in the installer.',
+    'content.for_title': 'For whom',
+    'content.for_desc': 'The project is for those who want to run their own SIP server and stay independent from third-party messengers.',
+    'meta.title': 'SolPlatform — Self-hosted SIP server on Flexisip',
+    'meta.description': 'SolPlatform — open-source project for quick deployment of a private SIP/IM node. Flexisip, Linphone-based SolSIP, and AI agent for server management.',
     'hero.download': 'Download apps',
     'hero.support': 'Support the project',
     'apps.title': 'Apps',
@@ -94,8 +107,21 @@ const translations = {
     'nav.hash-calc': 'Калькулятор хэшей',
     'nav.strategy': 'Стратегия',
     'nav.architecture': 'Архитектура',
-    'hero.title': 'Открытые приложения<br>для реальных задач',
-    'hero.subtitle': 'SolSIP и SolAgent — полностью открытый исходный код.<br>Скачивайте APK и сборку для Windows напрямую с GitHub.',
+    'hero.title': 'SolPlatform — свой SIP-сервер на Flexisip и клиент на базе Linphone',
+    'hero.subtitle': 'Открытый проект для быстрого развёртывания защищённого SIP/IM-узла.',
+    'hero.back': '← На главную',
+    'hero.github': 'GitHub',
+    'content.what_title': 'Что такое SolPlatform?',
+    'content.what_desc': 'SolPlatform — открытый проект для быстрого развёртывания защищённого SIP/IM-узла.',
+    'content.includes_title': 'В состав входит',
+    'content.item1': 'Готовый установщик Flexisip (Docker: proxy, conference, Redis, coturn)',
+    'content.item2': 'Android-клиент SolSIP (форк Linphone с доработками)',
+    'content.item3': 'AI-агент, который ставит и диагностирует сервер по SSH',
+    'content.note': 'При установке Flexisip через агента всегда создаётся учётная запись <code>admin</code> с паролем, который вы указываете в установщике.',
+    'content.for_title': 'Для кого',
+    'content.for_desc': 'Проект подходит тем, кто хочет поднять собственный SIP-сервер и не зависеть от сторонних мессенджеров.',
+    'meta.title': 'SolPlatform — SIP-сервер на Flexisip и клиент на базе Linphone',
+    'meta.description': 'SolPlatform — открытый проект для быстрого развёртывания защищённого SIP/IM-узла. Flexisip, SolSIP на базе Linphone и AI-агент для управления сервером.',
     'hero.download': 'Скачать приложения',
     'hero.support': 'Поддержать проект',
     'apps.title': 'Приложения',
@@ -176,11 +202,16 @@ const navConfig = {
   home: [
     { key: 'nav.apps', href: '#apps' },
     { key: 'nav.about', href: '#about' },
+    { key: 'nav.platform', href: 'about.html' },
     // Stats page is hidden for now — re-enable by adding this entry back:
     // { key: 'nav.stats', href: 'stats.html' },
     { key: 'nav.donate', href: '#donate' },
     // Advertisers page is hidden for now — re-enable by adding this entry back:
     // { key: 'nav.advertisers', href: 'advertisers.html' },
+    { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
+  ],
+  platform: [
+    { key: 'nav.home', href: 'index.html' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   advertisers: [
@@ -277,13 +308,13 @@ function setLanguage(lang) {
   });
 
   // 7. Re-render navigation with translated links
-  const page = document.querySelector('#hash-calc') ? 'advertisers' : 'home';
+  const page = document.querySelector('#hash-calc') ? 'advertisers' : document.querySelector('.platform-content') ? 'platform' : 'home';
   renderNav(page, lang);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   const lang = getInitialLanguage();
-  const page = document.querySelector('#hash-calc') ? 'advertisers' : 'home';
+  const page = document.querySelector('#hash-calc') ? 'advertisers' : document.querySelector('.platform-content') ? 'platform' : 'home';
   
   // Single entry point: setLanguage handles all translations + nav rendering
   setLanguage(lang);
