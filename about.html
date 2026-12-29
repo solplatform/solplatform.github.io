@@ -63,84 +63,82 @@
         <div class="content-card">
           <h2 data-i18n="content.what_title">What is SolPlatform?</h2>
           <p data-i18n="content.what_desc">
-            SolPlatform is an open-source project for quick deployment of a private SIP/IM node. When messengers start restricting or blocking users one after another, a simple question comes up: can you run your own communication node and stay independent from third-party services? SolPlatform is an attempt to answer it: a server installer, an Android client and an AI agent that installs and diagnoses the server over SSH.
+            SolPlatform is an open-source project for quick deployment of a private SIP/IM server. You can run a secure node for calls and messages on your own hosting and stay independent from third-party messengers.
           </p>
 
-          <h2 data-i18n="content.includes_title">It includes</h2>
+          <h2 data-i18n="content.includes_title">What's included</h2>
           <ul class="content-list">
             <li data-i18n="content.item1">
-              Ready-to-use Flexisip installer (Docker: proxy, conference, Redis, coturn)
+              Flexisip installer (Docker: proxy, conference, Redis, coturn)
             </li>
             <li data-i18n="content.item2">
-              Android client SolSIP (Linphone fork with improvements, LIME encryption enabled by default)
+              Android client SolSIP (Linphone fork, LIME encryption enabled by default)
             </li>
             <li data-i18n="content.item3">
-              AI agent SolAgent that installs and diagnoses the server over SSH
+              AI agent SolAgent — installs and diagnoses the server over SSH
             </li>
             <li data-i18n="content.item4">
-              xmobile-admin administration service: a tree of admins and sub-admins with rights and subscriber quotas
+              xmobile-admin administration service
             </li>
           </ul>
 
           <h2 data-i18n="content.admin_title">Administration</h2>
+          <p data-i18n="content.admin_intro">
+            The app has an Admin section. Through it you can:
+          </p>
           <ul class="content-list">
             <li data-i18n="content.admin1">
-              Admins and sub-admins: in the Admin section of the app an admin creates subscribers, other admins and grants them rights — up to the right to create new admins.
+              create subscribers and other admins;
             </li>
             <li data-i18n="content.admin2">
-              Quotas: every admin has its own subscriber limit (empty = unlimited), and a sub-admin quota is a part of the parent admin quota.
+              grant rights (including the right to create new admins);
             </li>
             <li data-i18n="content.admin3">
-              Node limit: up to 9999 subscribers per node by default; in xmobile-admin it can be raised to whatever your server can handle.
+              set subscriber quotas.
             </li>
           </ul>
+          <p data-i18n="content.admin_note">
+            A sub-admin quota is taken from the parent admin's quota. The default node limit is 9999 subscribers and can be increased according to your server capacity.
+          </p>
 
           <h2 data-i18n="content.how_title">How it works</h2>
           <ol class="content-steps">
             <li data-i18n="content.how1">
-              You deploy the node on your own server: run the Flexisip installer yourself or hand the installation to the agent — it performs the steps over SSH and checks the result.
+              Deploy Flexisip on your server (yourself or with the agent).
             </li>
             <li data-i18n="content.how2">
-              You install SolSIP on Android and connect to your node — no phone number is required to register.
+              Install SolSIP on Android and connect to your node (no phone number required).
             </li>
             <li data-i18n="content.how3">
-              You chat and make calls: LIME encryption is enabled by default, and the server and the data stay with you.
+              Make calls and exchange messages. All data stays on your server.
             </li>
           </ol>
 
           <div class="content-note">
             <p data-i18n-html="content.note">
-              When installing Flexisip via the agent, an <code>admin</code> account is always created with the password you set in the installer.
+              When installing via the agent, an <code>admin</code> account is always created with the password you set.
             </p>
           </div>
 
           <h2 data-i18n="content.agent_title">What SolAgent can do</h2>
           <ul class="content-list">
             <li data-i18n="content.agent1">
-              Reads the domain documentation: the installation plan and individual steps reach the model in one piece, not as random chunks.
+              Collects server information over SSH (OS, permissions, ports, Docker, service states).
             </li>
             <li data-i18n="content.agent2">
-              Collects server facts over SSH: OS, user permissions, ports, Docker, service states.
+              Runs the installation step by step and verifies the result of each step.
             </li>
             <li data-i18n="content.agent3">
-              Runs the installation step by step and verifies the result of every step.
+              Helps with diagnostics when something goes wrong.
             </li>
             <li data-i18n="content.agent4">
-              Helps with diagnostics: tells you what to check for a given symptom.
-            </li>
-            <li data-i18n="content.agent5">
               Asks for confirmation before dangerous actions.
             </li>
           </ul>
 
-          <h2 data-i18n="content.why_title">Why not just an instruction</h2>
-          <p data-i18n="content.why_desc">
-            Instructions go stale quickly, and every server is different: Docker is missing, the port is taken, the user has no sudo. That is why the agent keeps three things separate — the documentation, the real state of the server and its own conclusions. And in the installer the model gets almost no freedom: the plan and the commands come from the documentation, and the result of a step is verified in three states — done, not done, or impossible to verify.
-          </p>
-
-          <h2 data-i18n="content.for_title">For whom</h2>
+          <h2 data-i18n="content.for_title">Who it's for</h2>
           <p data-i18n="content.for_desc">
-            The project fits personal use as well as a company or a community: a node is built for thousands of subscribers, not just a couple of accounts, with admins and sub-admins. You can run your own SIP server and stay independent from third-party messengers — or look into how a telephony node works from the inside.
+            For anyone who wants their own private messenger — personal use, a company or a community. The server and the data stay with you.
           </p>
         </div>
       </div>
