@@ -50,9 +50,9 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <h1 data-i18n="hero.title">SolPlatform — свой SIP-сервер на Flexisip и клиент на базе Linphone</h1>
+        <h1 data-i18n="hero.title">SolPlatform — Self-hosted SIP server on Flexisip and Linphone-based client</h1>
         <p class="hero-subtitle" data-i18n="hero.subtitle">
-          Открытый проект для быстрого развёртывания защищённого SIP/IM-узла.
+          Open-source project for quick deployment of a private SIP/IM node.
         </p>
       </div>
     </section>
@@ -61,33 +61,70 @@
     <section class="platform-content">
       <div class="container">
         <div class="content-card">
-          <h2 data-i18n="content.what_title">Что такое SolPlatform?</h2>
+          <h2 data-i18n="content.what_title">What is SolPlatform?</h2>
           <p data-i18n="content.what_desc">
-            SolPlatform — открытый проект для быстрого развёртывания защищённого SIP/IM-узла.
+            SolPlatform is an open-source project for quick deployment of a private SIP/IM node. When messengers start restricting or blocking users one after another, a simple question comes up: can you run your own communication node and stay independent from third-party services? SolPlatform is an attempt to answer it: a server installer, an Android client and an AI agent that installs and diagnoses the server over SSH.
           </p>
 
-          <h2 data-i18n="content.includes_title">В состав входит</h2>
+          <h2 data-i18n="content.includes_title">It includes</h2>
           <ul class="content-list">
             <li data-i18n="content.item1">
-              Готовый установщик Flexisip (Docker: proxy, conference, Redis, coturn)
+              Ready-to-use Flexisip installer (Docker: proxy, conference, Redis, coturn)
             </li>
             <li data-i18n="content.item2">
-              Android-клиент SolSIP (форк Linphone с доработками)
+              Android client SolSIP (Linphone fork with improvements, LIME encryption enabled by default)
             </li>
             <li data-i18n="content.item3">
-              AI-агент, который ставит и диагностирует сервер по SSH
+              AI agent SolAgent that installs and diagnoses the server over SSH
             </li>
           </ul>
 
+          <h2 data-i18n="content.how_title">How it works</h2>
+          <ol class="content-steps">
+            <li data-i18n="content.how1">
+              You deploy the node on your own server: run the Flexisip installer yourself or hand the installation to the agent — it performs the steps over SSH and checks the result.
+            </li>
+            <li data-i18n="content.how2">
+              You install SolSIP on Android and connect to your node — no phone number is required to register.
+            </li>
+            <li data-i18n="content.how3">
+              You chat and make calls: LIME encryption is enabled by default, and the server and the data stay with you.
+            </li>
+          </ol>
+
           <div class="content-note">
             <p data-i18n-html="content.note">
-              При установке Flexisip через агента всегда создаётся учётная запись <code>admin</code> с паролем, который вы указываете в установщике.
+              When installing Flexisip via the agent, an <code>admin</code> account is always created with the password you set in the installer.
             </p>
           </div>
 
-          <h2 data-i18n="content.for_title">Для кого</h2>
+          <h2 data-i18n="content.agent_title">What SolAgent can do</h2>
+          <ul class="content-list">
+            <li data-i18n="content.agent1">
+              Reads the domain documentation: the installation plan and individual steps reach the model in one piece, not as random chunks.
+            </li>
+            <li data-i18n="content.agent2">
+              Collects server facts over SSH: OS, user permissions, ports, Docker, service states.
+            </li>
+            <li data-i18n="content.agent3">
+              Runs the installation step by step and verifies the result of every step.
+            </li>
+            <li data-i18n="content.agent4">
+              Helps with diagnostics: tells you what to check for a given symptom.
+            </li>
+            <li data-i18n="content.agent5">
+              Asks for confirmation before dangerous actions.
+            </li>
+          </ul>
+
+          <h2 data-i18n="content.why_title">Why not just an instruction</h2>
+          <p data-i18n="content.why_desc">
+            Instructions go stale quickly, and every server is different: Docker is missing, the port is taken, the user has no sudo. That is why the agent keeps three things separate — the documentation, the real state of the server and its own conclusions. And in the installer the model gets almost no freedom: the plan and the commands come from the documentation, and the result of a step is verified in three states — done, not done, or impossible to verify.
+          </p>
+
+          <h2 data-i18n="content.for_title">For whom</h2>
           <p data-i18n="content.for_desc">
-            Проект подходит тем, кто хочет поднять собственный SIP-сервер и не зависеть от сторонних мессенджеров.
+            The project is for those who want to run their own SIP server and stay independent from third-party messengers: for home communication, for a small team, or to see how a telephony node works from the inside.
           </p>
         </div>
       </div>
@@ -101,7 +138,7 @@
         <span>SolPlatform</span>
       </div>
       <div class="footer-right">
-        <a href="index.html" data-i18n="nav.home">Главная</a>
+        <a href="index.html" data-i18n="nav.home">Home</a>
         <span class="separator">·</span>
         <a href="https://github.com/solplatform" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
         <span class="separator">·</span>
