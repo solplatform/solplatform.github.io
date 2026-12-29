@@ -100,7 +100,7 @@ const translations = {
   },
   ru: {
     'nav.apps': 'Приложения',
-    'nav.about': 'О проекте',
+    'nav.platform': 'Платформа',
     'nav.stats': 'Статистика',
     'nav.donate': 'Поддержать',
     'nav.home': 'Главная',
