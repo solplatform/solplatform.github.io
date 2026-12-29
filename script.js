@@ -213,7 +213,7 @@ const navConfig = {
   platform: [
     { key: 'nav.apps', href: 'index.html' },
     { key: 'nav.platform', href: 'about.html' },
-    { key: 'nav.donate', href: '#donate' },
+    { key: 'nav.donate', href: 'index.html#donate' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   advertisers: [
