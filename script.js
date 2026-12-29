@@ -24,6 +24,7 @@ const translations = {
     'content.for_desc': 'The project is for those who want to run their own SIP server and stay independent from third-party messengers.',
     'meta.title': 'SolPlatform — Self-hosted SIP server on Flexisip',
     'meta.description': 'SolPlatform — open-source project for quick deployment of a private SIP/IM node. Flexisip, Linphone-based SolSIP, and AI agent for server management.',
+    'hero.title': 'SolPlatform — Self-hosted SIP server on Flexisip and Linphone-based client',
     'hero.download': 'Download apps',
     'hero.support': 'Support the project',
     'apps.title': 'Apps',
@@ -201,7 +202,6 @@ const translations = {
 const navConfig = {
   home: [
     { key: 'nav.apps', href: '#apps' },
-    { key: 'nav.about', href: '#about' },
     { key: 'nav.platform', href: 'about.html' },
     // Stats page is hidden for now — re-enable by adding this entry back:
     // { key: 'nav.stats', href: 'stats.html' },
