@@ -240,17 +240,18 @@ const navConfig = {
     { key: 'nav.apps', href: '#apps' },
     { key: 'nav.platform', href: 'about.html' },
     { key: 'nav.rag', href: 'rag.html' },
-    // Stats page is hidden for now — re-enable by adding this entry back:
-    // { key: 'nav.stats', href: 'stats.html' },
+    { key: 'nav.rag', href: 'rag.html' },
+    { key: 'nav.stats', href: 'stats.html' },
     { key: 'nav.donate', href: '#donate' },
-    // Advertisers page is hidden for now — re-enable by adding this entry back:
-    // { key: 'nav.advertisers', href: 'advertisers.html' },
+    { key: 'nav.advertisers', href: 'advertisers.html' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   platform: [
     { key: 'nav.apps', href: 'index.html' },
     { key: 'nav.platform', href: 'about.html' },
     { key: 'nav.rag', href: 'rag.html' },
+    { key: 'nav.stats', href: 'stats.html' },
+    { key: 'nav.advertisers', href: 'advertisers.html' },
     { key: 'nav.donate', href: 'index.html#donate' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],

@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SolPlatform — Open Source Apps</title>
-  <meta name="description" content="Download SolSIP and SolAgent — open-source apps for Android and Windows" />
+  <title>SolPlatform — Open Source Apps for Android and Windows</title>
+  <meta name="description" content="Download SolSIP (self-hosted SIP softphone) and SolAgent (LLM admin agent) — fully open source for Android and Windows." />
+  <link rel="canonical" href="https://solplatform.github.io/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SolPlatform — Open Source Apps for Android and Windows" />
+  <meta property="og:description" content="Download SolSIP (self-hosted SIP softphone) and SolAgent (LLM admin agent) — fully open source for Android and Windows." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://solplatform.github.io/" />
+  <meta property="og:image" content="https://solplatform.github.io/assets/icon.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:site_name" content="SolPlatform" />
 
   <!-- Favicon -->
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
@@ -230,6 +241,10 @@
         <span>SolPlatform</span>
       </div>
       <div class="footer-right">
+        <a href="about.html" data-i18n="nav.platform">Platform</a>
+        <span class="separator">·</span>
+        <a href="rag.html" data-i18n="nav.rag">Agent Architecture</a>
+        <span class="separator">·</span>
         <a href="https://github.com/solplatform" target="_blank" rel="noopener" data-i18n="nav.github">GitHub</a>
         <span class="separator">·</span>
         <span data-i18n="footer.opensource">Open Source</span>
@@ -238,5 +253,51 @@
   </footer>
 
   <script src="script.js"></script>
+
+  <!-- JSON-LD: SoftwareApplication + Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "SolPlatform",
+        "url": "https://solplatform.github.io",
+        "logo": "https://solplatform.github.io/assets/icon.png",
+        "sameAs": [
+          "https://github.com/solplatform"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SolSIP",
+        "operatingSystem": "Android",
+        "applicationCategory": "CommunicationApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "license": "https://github.com/solplatform/solsips-android",
+        "downloadUrl": "https://github.com/solplatform/solsips-android/releases/latest/download/solsip-release.apk",
+        "description": "VoIP and video softphone based on the SIP protocol — a fork of Linphone with built-in administration."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SolAgent",
+        "operatingSystem": "Android, Windows",
+        "applicationCategory": "DeveloperApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "license": "https://github.com/solplatform/solagent",
+        "downloadUrl": "https://github.com/solplatform/solagent/releases/latest/download/solagent-release.apk",
+        "description": "Smart agent with a RAG server. Automatically deploys a Flexisip server for the SolSIP app."
+      }
+    ]
+  }
+  </script>
 </body>
 </html>

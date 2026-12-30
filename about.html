@@ -5,6 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title data-i18n="meta.title">SolPlatform — Self-hosted SIP server on Flexisip</title>
   <meta name="description" content="SolPlatform — open-source project for quick deployment of a private SIP/IM node. Flexisip, Linphone-based SolSIP, and AI agent for server management." />
+  <link rel="canonical" href="https://solplatform.github.io/about.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SolPlatform — Self-hosted SIP server on Flexisip" />
+  <meta property="og:description" content="Open-source project for quick deployment of a private SIP/IM node. Flexisip, Linphone-based SolSIP, and AI agent." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://solplatform.github.io/about.html" />
+  <meta property="og:image" content="https://solplatform.github.io/assets/icon.png" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ru_RU" />
+  <meta property="og:site_name" content="SolPlatform" />
 
   <!-- Favicon -->
   <link rel="icon" href="assets/favicon.ico" sizes="any" />
@@ -165,5 +176,36 @@
   </footer>
 
   <script src="script.js"></script>
+
+  <!-- JSON-LD: SoftwareApplication + Organization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "SolPlatform",
+        "url": "https://solplatform.github.io",
+        "logo": "https://solplatform.github.io/assets/icon.png",
+        "sameAs": [
+          "https://github.com/solplatform"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SolPlatform",
+        "operatingSystem": "Linux, Android",
+        "applicationCategory": "CommunicationApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "license": "https://github.com/solplatform",
+        "description": "Open-source project for quick deployment of a private SIP/IM node. Flexisip, Linphone-based SolSIP, and AI agent for server management."
+      }
+    ]
+  }
+  </script>
 </body>
 </html>
