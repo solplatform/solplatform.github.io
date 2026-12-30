@@ -245,7 +245,7 @@ const navConfig = {
     // Advertisers page is hidden for now — re-enable by adding this entry back:
     // { key: 'nav.advertisers', href: 'advertisers.html' },
     // RAG article page is hidden for now — re-enable by adding this entry back:
-    // { key: 'nav.rag', href: 'rag.html' },
+    { key: 'nav.rag', href: 'rag.html' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   platform: [
