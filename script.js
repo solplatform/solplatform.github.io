@@ -265,7 +265,7 @@ const navConfig = {
   // items at all — only the language switch (their content is a static
   // per-language file). The entry is hidden for now:
   rag: [
-    // { key: 'nav.rag', href: 'stats.html' },
+    { key: 'nav.rag', href: 'stats.html' },
   ]
 };
 
