@@ -239,18 +239,18 @@ const navConfig = {
   home: [
     { key: 'nav.apps', href: '#apps' },
     { key: 'nav.platform', href: 'about.html' },
+    { key: 'nav.rag', href: 'rag.html' },
     // Stats page is hidden for now — re-enable by adding this entry back:
     // { key: 'nav.stats', href: 'stats.html' },
     { key: 'nav.donate', href: '#donate' },
     // Advertisers page is hidden for now — re-enable by adding this entry back:
     // { key: 'nav.advertisers', href: 'advertisers.html' },
-    // RAG article page is hidden for now — re-enable by adding this entry back:
-    { key: 'nav.rag', href: 'rag.html' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
   platform: [
     { key: 'nav.apps', href: 'index.html' },
     { key: 'nav.platform', href: 'about.html' },
+    { key: 'nav.rag', href: 'rag.html' },
     { key: 'nav.donate', href: 'index.html#donate' },
     { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ],
@@ -261,11 +261,16 @@ const navConfig = {
     { key: 'nav.architecture', href: '#architecture' },
     { key: 'nav.stats', href: '#stats-section' }
   ],
-  // RAG article pages (rag.html / rag-ru.html / rag-en.html) render no menu
-  // items at all — only the language switch (their content is a static
-  // per-language file). The entry is hidden for now:
+  // RAG article pages (rag.html / rag-ru.html / rag-en.html) use the same menu
+  // as the platform page. The article itself is a static per-language file, so
+  // EN/RU navigate between rag-ru.html and rag-en.html
+  // (see <body data-fixed-lang / data-lang-page>)
   rag: [
-    { key: 'nav.rag', href: 'stats.html' },
+    { key: 'nav.apps', href: 'index.html' },
+    { key: 'nav.platform', href: 'about.html' },
+    { key: 'nav.rag', href: 'rag.html' },
+    { key: 'nav.donate', href: 'index.html#donate' },
+    { key: 'nav.github', href: 'https://github.com/solplatform', external: true }
   ]
 };
 
