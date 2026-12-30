@@ -1166,6 +1166,17 @@ section {
   font-weight: 700;
 }
 
+.article-figure {
+  margin: 28px 0;
+  text-align: center;
+}
+
+.article-figure img {
+  max-width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
 .content-note {
   background: var(--primary-glow);
   border: 1px solid rgba(59, 130, 246, 0.2);

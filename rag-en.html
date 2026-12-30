@@ -119,14 +119,10 @@
 
           <p>So we dropped the idea of "just load everything and hope" and introduced a strict documentation contract for a domain. For Flexisip it looks like this:</p>
 
-          <ul class="content-list">
-            <li><code>00-about.md</code> — what the project is and why it exists</li>
-            <li><code>00-plan.md</code> — the complete installation plan with numbered steps</li>
-            <li><code>00-research.md</code> — a checklist of what has to be collected before installation</li>
-            <li><code>00-diagnostics.md</code> — a map "symptom → what to check"</li>
-            <li><code>quickstart/</code> — separate files per step, each no longer than 600 characters and always starting with the line "Step N: …"</li>
-            <li><code>installation.md</code> — full reference and troubleshooting</li>
-          </ul>
+          <figure class="article-figure">
+            <img src="assets/article/doc-contract.jpg" alt="SolAgent documentation contract" />
+            <figcaption>Domain file structure</figcaption>
+          </figure>
 
           <p>The main idea is simple: anything that has to reach the model in one piece lives in its own file and is returned in one piece. And the steps are cut so that one step always lands in one chunk.</p>
 
